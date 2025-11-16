@@ -1,0 +1,51 @@
+<%# --- 投稿の詳細 --- %>
+<h1><%= @bean.beans_name %></h1>
+
+<% if @bean.image.present? %>
+      <div style="margin: 10px 0;">
+        <%= image_tag bean.image.url, style: "width: 200px; height: auto;" %>
+      </div>
+<% end %>
+
+    <p><strong>購入店:</strong> <%= @bean.shop_name %></p>
+    <p><strong>価格:</strong> <%= @bean.price %> 円</p>
+    <p><strong>焙煎度:</strong> <%= @bean.roast_level %></p>
+    <p><strong>生産国:</strong> <%= @bean.origin %></p>
+    <p><strong>精製方法:</strong> <%= @bean.process %></p>
+    <p><strong>感想:</strong> <%= @bean.about %></p>
+
+<p>評価: 
+  <span class="star-rating">
+    <span class="star-rating-front" style="width: <%= get_percent(@bean.rating) %>%;">★★★★★</span>
+    <span class="star-rating-back">★★★★★</span>
+  </span>
+</p>
+<%# ... 他の詳細情報も同様に表示 ... %>
+
+<hr>
+
+<%# --- コメント一覧 --- %>
+<div class="comment-wrapper">
+  <p>コメント一覧</p>
+  <% @comments.each do |c| %>
+    <div>
+      <%# c.userがnilでないことを確認 %>
+      <strong><%= c.user.email if c.user.present? %></strong>
+      <br>
+      <p><%= c.content %></p>
+    </div>
+    <hr>
+  <% end %>
+
+  <%# --- コメント投稿フォーム --- %>
+  <% if user_signed_in? %>
+    <p>コメントする</p>
+    <%= form_with(model: [@bean, @comment]) do |f| %>
+      <%= f.text_area :content, rows: 4 %>
+      <%= f.submit "コメントを送信" %>
+    <% end %>
+  <% end %>
+</div>
+
+<br>
+<%= link_to "一覧に戻る", beans_path %>

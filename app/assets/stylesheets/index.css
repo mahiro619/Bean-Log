@@ -1,0 +1,77 @@
+.title {
+  color: rgb(0, 0, 0); /* 文字の色を紺色に */
+  font-size: 20px; /* 文字の大きさを少し小さく */
+  
+  padding-bottom: 5px; /* 線と文字の間に少し余白をとる */
+  text-align: center
+}
+
+.nav-container {
+  display: flex;            /* 中身を横並びにする（最重要） */
+  justify-content: space-around; /* 要素を均等な間隔で配置する */
+  align-items: center;    /* 要素を上下中央にそろえる */
+  padding: 15px 0;        /* 上下に余白をもたせる */
+  background-color: #f8f8f8; /* 背景を薄いグレーにして分かりやすく（任意） */
+  border-bottom: 1px solid #ddd;
+}
+
+.post_form {
+  display: flex;
+  flex-direction: row-reverse; /* 星を右から左に並べる */
+  justify-content: flex-end;
+}
+.post_form input[type='radio'] {
+  display: none; /* ラジオボタン本体を隠す */
+}
+.post_form label {
+  position: relative;
+  padding: 10px 10px 0;
+  color: gray;
+  cursor: pointer;
+  font-size: 30px;
+}
+.post_form label:hover,
+.post_form label:hover ~ label,
+.post_form input[type='radio']:checked ~ label {
+  color: #ffcc00; /* ホバーor選択で色付け */
+}
+
+/* --- 一覧ページの星用CSS --- */
+.star-rating {
+  position: relative;
+  display: inline-block;
+  height: 1.5em; /* 星1つ分の高さ */
+  font-size: 16px; /* 星の基準サイズ */
+}
+.star-rating-front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #ffcc33; /* 色付きの星 */
+  white-space: nowrap; 
+}
+.star-rating-back {
+  color: #ccc; /* グレーの星 */
+}
+
+.tweet-container{
+  display:flex;
+  flex-wrap:wrap;
+
+}
+.tweet{
+  width: 300px;
+  border: 3px solid #ccc; 
+  color: #bbb;
+  padding: 15px; 
+  margin-bottom: 15px; 
+  border-radius: 8px;
+}
+
+.image-container{
+  width: 200px; 
+  height: 150px;
+  margin-bottom: 10px;
+  background-color: antiquewhite;
+}

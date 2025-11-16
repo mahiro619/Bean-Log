@@ -1,0 +1,69 @@
+<div class="new-title">
+<h1>新しい評価を投稿する</h1>
+</div>
+
+<div class="new-containar">
+<%= form_with model: @bean do |form| %>
+  <div style="margin-bottom: 10px;">
+    <%= form.label :beans_name, "豆の名前" %><br>
+    <%= form.text_field :beans_name, style: "width: 300px;" %>
+  </div>
+  
+  <div style="margin-bottom: 10px;">
+  <%= form.label :image, "画像" %><br>
+  <%= form.file_field :image %>
+  </div>
+
+  
+  <div style="margin-bottom: 10px;">
+    <%= form.label :shop_name, "購入店" %><br>
+    <%= form.text_field :shop_name, style: "width: 300px;" %>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <%= form.label :price, "価格（円）" %><br>
+    <%= form.number_field :price %>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <%= form.label :roast_level, "焙煎度" %><br>
+    <%= form.text_field :roast_level %>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <%= form.label :origin, "生産国" %><br>
+    <%= form.text_field :origin %>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <%= form.label :process, "精製方法" %><br>
+    <%= form.text_field :process %>
+  </div>
+
+
+  <div style="margin-bottom: 10px;">
+    <%= form.label :rating, "評価" %><br>
+    <div class="post_form">
+      <%= form.radio_button :rating, 5, id: 'star5' %><label for="star5">★</label>
+      <%= form.radio_button :rating, 4, id: 'star4' %><label for="star4">★</label>
+      <%= form.radio_button :rating, 3, id: 'star3' %><label for="star3">★</label>
+      <%= form.radio_button :rating, 2, id: 'star2' %><label for="star2">★</label>
+      <%= form.radio_button :rating, 1, id: 'star1' %><label for="star1">★</label>
+    </div>
+  </div>
+
+
+
+  
+
+  
+  <div style="margin-bottom: 10px;">
+    <%= form.label :about, "感想" %><br>
+    <%= form.text_area :about, style: "width: 300px; height: 100px;" %>
+  </div>
+
+  <div>
+    <%= form.submit "投稿する" %>
+  </div>
+<% end %>
+</div>

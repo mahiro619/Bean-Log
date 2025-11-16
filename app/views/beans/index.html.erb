@@ -1,0 +1,48 @@
+
+<div class="title">
+<h1>みんなのコーヒー豆レビュー  ☕</h1>
+</div>
+
+<div class="nav-container">
+<%= form_with url: beans_path, method: :get do |form| %>
+
+
+  <%= form.text_field :keyword, placeholder: "豆の名前、生産国などで検索..." %>
+  <%= form.submit "検索" %>
+<% end %>   
+
+<%= link_to "新しい評価を投稿する", new_bean_path, style: "font-size: 1.2em; text-decoration: none;" %>
+
+<%= link_to "あなたに合うコーヒー豆を診断する", new_diagnosis_path %>
+</div>
+
+<hr>
+
+<div class="tweet-container">
+
+<% @beans.each_with_index do |bean, i| %>
+  <div class="tweet">
+    
+   <h2><%= i + 1 %>位: <%= bean.beans_name %></h2>
+    <div class= "image-container">
+    <% if bean.image.present? %>
+      <%= image_tag bean.image.url, style: "width: 200px; margin-bottom: 10px;" %>
+    <% end %>
+    </div
+
+
+    <p><strong>価格:</strong> <%= bean.price %> 円</p>
+    <p><strong>評価:</strong>
+      <span class="star-rating">
+        <span class="star-rating-front" style="width: <%= get_percent(bean.rating) %>%;">★★★★★</span>
+        <span class="star-rating-back">★★★★★</span>
+      </span>
+     
+<%= link_to "詳細・コメントを見る", bean_path(bean) %>
+
+    </p>
+    <%= link_to "編集する", edit_bean_path(bean) %>
+    <%= button_to "削除する", bean_path(bean), method: :delete %>
+    </div>
+<% end %>
+</div>
