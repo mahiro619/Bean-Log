@@ -62,7 +62,7 @@ end
 gem "tzinfo-data"
 gem 'devise'
 
-gem 'carrierwave' , '~> 1.3' ,  '>= 1.3.1'
+gem 'carrierwave' , '~> 2.2'
 gem 'cloudinary'
 
 
